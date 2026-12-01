@@ -8,3 +8,23 @@ FIG_DIR = ROOT / "figures"
 COMPETITION_ID = 55   # UEFA Euro
 SEASON_ID = 282       # 2024
 TEAM = "Turkey"       # StatsBomb'daki takım adı
+
+# Grafiklerde kullanılan Türkçe takım adları
+TEAM_TR = {
+    "Turkey": "Türkiye",
+    "Georgia": "Gürcistan",
+    "Portugal": "Portekiz",
+    "Czech Republic": "Çekya",
+    "Austria": "Avusturya",
+    "Netherlands": "Hollanda",
+}
+STAGE_TR = {
+    "Group Stage": "Grup",
+    "Round of 16": "Son 16",
+    "Quarter-finals": "Çeyrek final",
+}
+
+# Renkler (renk körlüğü testi yapıldı: kırmızı/mavi çifti geçti)
+TEAM_COLOR = "#ec4647"
+OPP_COLOR = "#257de0"
+FIG_DPI = 300
