@@ -149,6 +149,8 @@ xA (beklenen asist) / 90: Arda Güler 0.30, Ferdi Kadıoğlu 0.16, Barış Alper
 Şut pası / 90: Arda Güler 2.25, Ferdi Kadıoğlu 2.20, Hakan Çalhanoğlu 0.96
 İleri taşıyan pas / 90: Mert Müldür 2.70, Arda Güler 2.49, Samet Akaydın 2.26
 
+Şut pası yoğunlaşması: Ferdi Kadıoğlu + Arda Güler = 21 / 51 şut pası (%41)
+
 Eşik altında kalan ama ham katkısı dikkat çeken oyuncular:
                            minutes  goals   xg  key_passes   xa  prog_passes
 player                                                                      

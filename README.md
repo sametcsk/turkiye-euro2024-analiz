@@ -4,6 +4,8 @@
 
 Türkiye'nin EURO 2024'teki 5 maçının StatsBomb olay verisiyle incelenmesi: şans kalitesi (xG), şut profili, oyun kurulumu (pas ağları), oyuncu katkıları ve pres.
 
+![Türkiye ve rakiplerin şut haritası](figures/sut_haritasi.png)
+
 | Maç | Aşama | Skor | Türkiye xG | Rakip xG |
 |---|---|---|---|---|
 | Türkiye – Gürcistan | Grup | 3–1 | 2.40 | 1.58 |
@@ -24,6 +26,28 @@ Türkiye'nin EURO 2024'teki 5 maçının StatsBomb olay verisiyle incelenmesi: �
 
 > Tüm sayılar koddan üretilmiştir. Tam çıktı: [`outputs/sonuclar.txt`](outputs/sonuclar.txt).
 > 5 maç küçük bir örneklemdir; bulgular bu turnuvayı betimler, genellenmemelidir (bkz. [Sınırlılıklar](#sınırlılıklar)).
+
+---
+
+## Teknik ekip için çıkarımlar
+
+Aşağıdakiler 5 maçlık veriye dayanan çalışma hipotezleridir. Karar vermeden önce daha geniş bir maç setiyle doğrulanmalıdır.
+
+1. **Şut seçimi: ceza sahasına girmeden şut çekme eğilimi.**
+   - *Kanıt:* Şutların %44'ü ceza sahası dışından ve bu şutların ortalaması 0.040 xG. Rakiplerde bu oran %30. Uzaktan gelen 2 gol istisnai: Arda Güler'in golü 0.019 xG'lik bir şuttu, Kerem Aktürkoğlu'nun golü ise boş kaleye geldi.
+   - *Çıkarım:* Aynı şut sayısıyla daha fazla xG üretmenin en kısa yolu, uzaktan şut yerine ceza sahasına girişi (pas ve top taşıma) çalışmak. Uzaktan şut oranı, maç içinde ve maç sonrası izlenecek basit bir gösterge olabilir.
+
+2. **Önde olunca geri çekilme.**
+   - *Kanıt:* Avusturya maçında Türkiye 1. dakikadan itibaren öndeydi. Maç boyunca 21 şuta karşı 6 şut çekti, 2.49 xG'ye karşı 0.88 xG üretti. Pres turnuvadaki en derin seviyedeydi (ortalama x 45.6) ve PPDA en yüksekti (20.5). xG'ye göre bu maçı kazanma olasılığı %8'di.
+   - *Çıkarım:* Skoru koruma planı yalnızca derin savunmaya dayanmamalı; topa sahip olma süreleri ve rakip yarı sahada belirli pres tetikleyicileri içermeli. Bu maçta tamamen geri çekilmek rakibe çok sayıda tehlikeli pozisyon verdi. *Bu tek maçlık bir kanıt; önde olunan diğer dönemlerle test edilmeli.*
+
+3. **Şans yaratmanın iki oyuncuya bağımlılığı.**
+   - *Kanıt:* Takımın 51 şut pasının 21'i (%41) Ferdi Kadıoğlu ve Arda Güler'den geldi. İkisi de 90 dakikada 2'den fazla şut pası verirken üçüncü sıradaki Hakan Çalhanoğlu 0.96'da kaldı. Kadıoğlu, sol koridorda 3 maçta en güçlü pas bağlantılarının içinde.
+   - *Çıkarım:* Rakip bu iki kanalı kapattığında ya da oyunculardan biri forma giyemediğinde alternatif üretim yolu sınırlı. İkinci bir yaratıcı kanal geliştirmek ve bu iki oyuncuya yönelik rakip önlemlerine karşı bir B planı hazırlamak öncelikli.
+
+4. **Sonuçları performans gibi okumamak.**
+   - *Kanıt:* Grupta 6 puan alındı; beklenen puan 3.59'du. 5 maç toplamında Türkiye 6.46 xG üretti, rakiplere 8.10 xG izin verdi. Rakipler şutlarının %60'ını ceza sahası içinden (altı pas hariç) çekti.
+   - *Çıkarım:* Turnuvadaki başarı, üretilen ve izin verilen şans dengesinin üzerinde geldi. Performans değerlendirmesinde skor yerine xG farkı esas alınmalı. Ceza sahası savunması, yani rakibe ceza sahası içinden şut izni verilmesi, öncelikli gelişim alanı.
 
 ---
 

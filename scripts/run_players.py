@@ -23,6 +23,10 @@ def _main():
         top = q.nlargest(3, col)
         print(f"{label}: " + ", ".join(f"{r.display} {getattr(r, col):.2f}" for r in top.itertuples()))
 
+    top2 = df.nlargest(2, "key_passes")
+    print(f"\nŞut pası yoğunlaşması: {' + '.join(top2['display'])} = {top2['key_passes'].sum()} / "
+          f"{df['key_passes'].sum()} şut pası (%{100 * top2['key_passes'].sum() / df['key_passes'].sum():.0f})")
+
     print("\nEşik altında kalan ama ham katkısı dikkat çeken oyuncular:")
     low = df[~df["qualified"]]
     print(low[(low["xg"] >= 0.5) | (low["key_passes"] >= 3)][
