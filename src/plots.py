@@ -236,3 +236,26 @@ def pass_network_grid(panels, min_pair):
                  fontweight="bold", color=TEXT)
     fig.tight_layout(rect=(0, 0, 1, 0.97), h_pad=3)
     return fig
+
+
+def player_bars(df: pd.DataFrame, metrics: list[tuple[str, str]], min_minutes: int):
+    """Nitelikli oyuncular için 2x2 küçük çoklu çubuk grafik (per 90 metrikler)."""
+    q = df[df["qualified"]]
+    fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+    for ax, (col, label) in zip(axes.flatten(), metrics):
+        d = q.sort_values(col)
+        ax.barh(d["short"], d[col], color=TEAM_COLOR, height=0.7)
+        for i, v in enumerate(d[col]):
+            ax.text(v + d[col].max() * 0.01, i, f"{v:.2f}", va="center", fontsize=8, color=TEXT)
+        ax.set_title(label, loc="left", fontsize=11, color=TEXT)
+        ax.set_xlim(0, d[col].max() * 1.15)
+        ax.tick_params(axis="y", labelsize=9)
+        ax.grid(axis="x", color="#eeeeee", lw=0.8)
+        ax.set_axisbelow(True)
+    fig.suptitle(f"Oyuncu katkıları (90 dakika başına, en az {min_minutes} dakika oynayan "
+                 f"{len(q)} oyuncu)", x=0.02, ha="left", fontsize=14, fontweight="bold", color=TEXT)
+    fig.text(0.02, 0.005, "xA: şut asistlerinden doğan şutların xG toplamı · İleri taşıyan pas: başarılı akan oyun "
+             "pası, rakip kaleye uzaklığı ≥%25 azaltır, x ≥ 48'den başlar · Veri: StatsBomb Open Data",
+             fontsize=8, color=MUTED)
+    fig.tight_layout(rect=(0, 0.02, 1, 0.96))
+    return fig
