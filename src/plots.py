@@ -129,3 +129,40 @@ def xg_vs_goals(summary: pd.DataFrame):
                  fontsize=13, color=TEXT)
     fig.tight_layout()
     return fig
+
+
+def shot_map_pair(team_shots: pd.DataFrame, opp_shots: pd.DataFrame):
+    """Yan yana iki yarı saha: Türkiye'nin şutları ve rakiplerin Türkiye'ye karşı şutları.
+
+    Nokta alanı xG ile orantılı; koyu kenarlı dolu işaret = gol, saydam = gol olmayan şut.
+    """
+    from mplsoccer import VerticalPitch
+
+    pitch = VerticalPitch(pitch_type="statsbomb", half=True, line_color="#bbbbbb",
+                          linewidth=1, goal_type="box", pad_bottom=2)
+    fig, axes = pitch.draw(nrows=1, ncols=2, figsize=(12, 6.4))
+    size = lambda xg: 40 + xg * 900
+
+    for ax, s, color, title in (
+            (axes[0], team_shots, TEAM_COLOR, "Türkiye'nin şutları"),
+            (axes[1], opp_shots, OPP_COLOR, "Rakiplerin Türkiye'ye karşı şutları")):
+        miss, goal = s[~s["is_goal"]], s[s["is_goal"]]
+        pitch.scatter(miss["x"], miss["y"], s=size(miss["xg"]), ax=ax,
+                      color=color, alpha=0.35, edgecolors=color, linewidth=1)
+        pitch.scatter(goal["x"], goal["y"], s=size(goal["xg"]), ax=ax,
+                      color=color, edgecolors=TEXT, linewidth=1.5, zorder=3)
+        ax.set_title(title, fontsize=13, color=TEXT, loc="left", fontweight="bold")
+        ax.text(0.0, -0.04, f"{len(s)} şut · {int(s['is_goal'].sum())} gol · "
+                f"{s['xg'].sum():.2f} xG · şut başına {s['xg'].mean():.3f} xG",
+                transform=ax.transAxes, ha="left", va="top", fontsize=10, color=TEXT)
+
+    handles = [plt.scatter([], [], s=size(v), color="#dddddd", edgecolors="#999999")
+               for v in (0.05, 0.2, 0.5)]
+    fig.legend(handles, ["0.05", "0.20", "0.50"], title="Nokta alanı = xG",
+               loc="lower right", ncol=3, frameon=False, fontsize=8,
+               title_fontsize=8, bbox_to_anchor=(0.98, 0.0), labelspacing=1.5,
+               borderpad=1)
+    fig.text(0.02, 0.02, "Koyu kenarlı dolu nokta: gol · Saydam nokta: gol olmayan şut\n"
+             "Kendi kalesine goller şut olmadığından haritada yok · Veri: StatsBomb Open Data",
+             fontsize=8, color=MUTED, va="bottom")
+    return fig
