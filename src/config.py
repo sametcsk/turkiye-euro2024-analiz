@@ -28,3 +28,6 @@ STAGE_TR = {
 TEAM_COLOR = "#ec4647"
 OPP_COLOR = "#257de0"
 FIG_DPI = 300
+
+# StatsBomb'da Türkçe karakter olmadan yazılmış soyadlarının görüntü düzeltmesi
+NAME_FIX = {"Yildiz": "Yıldız", "Akaydin": "Akaydın"}

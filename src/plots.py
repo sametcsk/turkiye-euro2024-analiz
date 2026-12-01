@@ -1,8 +1,10 @@
 """Grafik fonksiyonları. Hepsi figures/ altına yüksek çözünürlüklü PNG yazar."""
+import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from src.passing import short_name
 from src.config import FIG_DIR, FIG_DPI, OPP_COLOR, STAGE_TR, TEAM, TEAM_COLOR, TEAM_TR
 
 plt.rcParams.update({
@@ -165,4 +167,72 @@ def shot_map_pair(team_shots: pd.DataFrame, opp_shots: pd.DataFrame):
     fig.text(0.02, 0.02, "Koyu kenarlı dolu nokta: gol · Saydam nokta: gol olmayan şut\n"
              "Kendi kalesine goller şut olmadığından haritada yok · Veri: StatsBomb Open Data",
              fontsize=8, color=MUTED, va="bottom")
+    return fig
+
+
+def _clock_label(period: int, minute: int, second: int) -> str:
+    """StatsBomb saatini futbol yazımına çevirir (ör. 2. yarı 45:00 -> 'devre arası')."""
+    if period == 2 and minute == 45 and second == 0:
+        return "devre arası"
+    return f"{minute + 1}'" if minute < 90 else f"90+{minute - 89}'"
+
+
+NODE_SIZE = lambda passes: 80 + passes * 5  # nokta alanı (pt^2), tüm panellerde aynı ölçek
+
+
+def pass_network_panel(nodes, edges, window, title, ax, pitch):
+    max_edge = 30  # çizgi kalınlığı ölçeği: tüm panellerde aynı
+    for _, e in edges.iterrows():
+        a, b = nodes.loc[e["p1"]], nodes.loc[e["p2"]]
+        pitch.lines(a["x"], a["y"], b["x"], b["y"], ax=ax, color=TEAM_COLOR,
+                    lw=0.5 + 6 * min(e["passes"], max_edge) / max_edge,
+                    alpha=0.25 + 0.5 * min(e["passes"], max_edge) / max_edge, zorder=1)
+    pitch.scatter(nodes["x"], nodes["y"], s=NODE_SIZE(nodes["passes"]), ax=ax,
+                  color="white", edgecolors=TEAM_COLOR, linewidth=2, zorder=2)
+    for _, n in nodes.iterrows():
+        pitch.annotate(str(n["jersey"]), (n["x"], n["y"]), ax=ax, ha="center",
+                       va="center", fontsize=7, fontweight="bold", color=TEXT, zorder=5)
+        radius = NODE_SIZE(n["passes"]) ** 0.5 / 2  # nokta yarıçapı (pt)
+        txt = ax.annotate(n["short"], (n["x"], n["y"]), xytext=(0, -radius - 2),
+                          textcoords="offset points", ha="center", va="top",
+                          fontsize=6.5, color=TEXT, zorder=4)
+        txt.set_path_effects([pe.withStroke(linewidth=2.5, foreground="white")])
+    w = window
+    ax.set_title(title, loc="left", fontsize=10, color=TEXT, fontweight="bold")
+    ax.text(0, -0.02, f"İlk değişikliğe kadar ({_clock_label(w['period'], w['minute'], w['second'])}, "
+            f"{short_name(w['sub_off'])} → {short_name(w['sub_on'])}) · {w['total_passes']} başarılı akan oyun pası",
+            transform=ax.transAxes, fontsize=7.5, color=MUTED, va="top")
+
+
+def pass_network_grid(panels, min_pair):
+    """panels: [(nodes, edges, window, title, note)] — 5 maç + 1 açıklama paneli."""
+    from mplsoccer import Pitch
+    pitch = Pitch(pitch_type="statsbomb", line_color="#bbbbbb", linewidth=1)
+    fig, axes = pitch.draw(nrows=3, ncols=2, figsize=(13, 14))
+    axes = axes.flatten()
+    for ax, (nodes, edges, window, title, note) in zip(axes, panels):
+        pass_network_panel(nodes, edges, window, title, ax, pitch)
+        if note:
+            ax.text(0, -0.08, note, transform=ax.transAxes, fontsize=7.5,
+                    color=TEXT, va="top", style="italic")
+    info = axes[-1]
+    info.clear()
+    info.axis("off")
+    info.text(0, 0.95, "Nasıl okunur?", fontsize=12, fontweight="bold", color=TEXT, va="top")
+    info.text(0, 0.82,
+              "• Türkiye soldan sağa hücum ediyor.\n"
+              "• Daire = oyuncu; konum = pas verdiği ve aldığı\n"
+              "  noktaların ortalaması; sayı = forma numarası.\n"
+              "• Daire büyüklüğü = oyuncunun attığı başarılı pas.\n"
+              f"• Çizgi = iki oyuncu arasında en az {min_pair} pas\n"
+              "  (iki yön toplamı); kalınlık pas sayısıyla artar.\n"
+              "• Sadece akan oyun: korner, serbest vuruş, taç,\n"
+              "  kale vuruşu ve başlama vuruşu pasları hariç.\n"
+              "• Pencereler farklı uzunlukta; maçlar arasında\n"
+              "  ham pas sayısını değil, yapıyı karşılaştırın.\n\n"
+              "Veri: StatsBomb Open Data",
+              fontsize=9.5, color=TEXT, va="top", linespacing=1.5)
+    fig.suptitle("Türkiye pas ağları, EURO 2024", x=0.02, ha="left", fontsize=15,
+                 fontweight="bold", color=TEXT)
+    fig.tight_layout(rect=(0, 0, 1, 0.97), h_pad=3)
     return fig
