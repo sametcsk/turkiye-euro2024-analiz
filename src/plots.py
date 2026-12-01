@@ -259,3 +259,57 @@ def player_bars(df: pd.DataFrame, metrics: list[tuple[str, str]], min_minutes: i
              fontsize=8, color=MUTED)
     fig.tight_layout(rect=(0, 0.02, 1, 0.96))
     return fig
+
+
+def defensive_heatmaps(pressures: pd.DataFrame, recoveries: pd.DataFrame, bins=(6, 5)):
+    """Pres ve top kazanımı ısı haritaları; her hücrede toplamdaki pay (%)."""
+    from matplotlib.colors import LinearSegmentedColormap
+    from mplsoccer import Pitch
+
+    cmap = LinearSegmentedColormap.from_list("tr", ["#ffffff", "#fbd5d5", TEAM_COLOR, "#8f1d1e"])
+    pitch = Pitch(pitch_type="statsbomb", line_color="#555555", linewidth=1, line_zorder=2)
+    fig, axes = pitch.draw(nrows=1, ncols=2, figsize=(14, 5.6))
+    for ax, df, title in ((axes[0], pressures, "Pres aksiyonları"),
+                          (axes[1], recoveries, "Top kazanımları")):
+        stats = pitch.bin_statistic(df["x"], df["y"], statistic="count", bins=bins, normalize=True)
+        pitch.heatmap(stats, ax=ax, cmap=cmap, vmin=0, vmax=0.12, edgecolors="white", lw=1)
+        stats["statistic"] = stats["statistic"] * 100
+        pitch.label_heatmap(stats, ax=ax, str_format="{:.0f}%", fontsize=9, color=TEXT,
+                            ha="center", va="center",
+                            path_effects=[pe.withStroke(linewidth=2.5, foreground="white")])
+        ax.set_title(f"{title} (n={len(df)})", loc="left", fontsize=13, color=TEXT, fontweight="bold")
+        for xline in (40, 80):
+            pitch.lines(xline, 0, xline, 80, ax=ax, color="#555555", lw=1, ls=":", zorder=3)
+    fig.text(0.02, 0.02, "Türkiye soldan sağa hücum ediyor · Hücre değeri: o bölgedeki aksiyonların "
+             "5 maç toplamındaki payı · Noktalı çizgiler: üçte birlik bölgeler · Veri: StatsBomb Open Data",
+             fontsize=8.5, color=MUTED)
+    return fig
+
+
+def ppda_by_match(summary: pd.DataFrame):
+    """Maç başına PPDA: Türkiye'nin presi ve rakibin Türkiye'ye presi."""
+    labels = [TEAM_TR[o] for o in summary["opponent"]]
+    y = np.arange(len(summary))[::-1]
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    for _, (yi, a, b) in enumerate(zip(y, summary["ppda"], summary["opp_ppda"])):
+        ax.plot([a, b], [yi, yi], color="#cccccc", lw=2, zorder=1)
+    ax.scatter(summary["ppda"], y, s=90, color=TEAM_COLOR, edgecolor="white", lw=2,
+               zorder=3, label="Türkiye'nin presi")
+    ax.scatter(summary["opp_ppda"], y, s=90, color=OPP_COLOR, edgecolor="white", lw=2,
+               zorder=3, label="Rakibin Türkiye'ye presi")
+    # Etiketler noktanın dış tarafına: küçük değer solda, büyük değer sağda
+    for yi, a, b in zip(y, summary["ppda"], summary["opp_ppda"]):
+        for v, other in ((a, b), (b, a)):
+            left = v <= other
+            ax.text(v + (-0.5 if left else 0.5), yi, f"{v:.1f}", va="center",
+                    ha="right" if left else "left", fontsize=8, color=TEXT)
+    ax.set_yticks(y, labels)
+    ax.set_xlabel("PPDA (düşük = daha yoğun pres)")
+    ax.set_xlim(0, max(summary["ppda"].max(), summary["opp_ppda"].max()) * 1.15)
+    ax.set_ylim(-0.6, len(summary) - 0.3)
+    ax.grid(axis="x", color="#eeeeee", lw=0.8)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.set_title("Maç maç pres yoğunluğu (PPDA)", loc="left", fontsize=13, color=TEXT)
+    fig.tight_layout()
+    return fig
