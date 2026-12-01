@@ -1,0 +1,185 @@
+
+======================================================================
+1. Veri doğrulama
+======================================================================
+Turkey maç sayısı: 5
+
+2024-06-18  Group Stage    Turkey 3-1 Georgia  | match_id=3938639  olay=3837  olaydan skor=3-1  OK
+2024-06-22  Group Stage    Turkey 0-3 Portugal  | match_id=3930174  olay=3781  olaydan skor=0-3  OK
+2024-06-26  Group Stage    Czech Republic 1-2 Turkey  | match_id=3930184  olay=2953  olaydan skor=2-1  OK
+2024-07-02  Round of 16    Austria 1-2 Turkey  | match_id=3941022  olay=3720  olaydan skor=2-1  OK
+2024-07-06  Quarter-finals Netherlands 2-1 Turkey  | match_id=3942382  olay=3417  olaydan skor=1-2  OK
+
+Sonuç: Tüm maçlar doğrulandı.
+
+======================================================================
+2. xG analizi
+======================================================================
+      opponent  goals  goals_against   xg  npxg  xga  npxga  shots  shots_against  xg_per_shot  xga_per_shot
+       Georgia      3              1 2.40  2.40 1.58   1.58     22             14         0.11          0.11
+      Portugal      0              3 0.78  0.78 1.90   1.90     11             12         0.07          0.16
+Czech Republic      2              1 1.22  1.22 1.41   1.41     18             12         0.07          0.12
+       Austria      2              1 0.88  0.88 2.49   2.49      6             21         0.15          0.12
+   Netherlands      1              2 1.18  1.18 0.72   0.72     15             11         0.08          0.07
+
+      opponent  shot_goals   xg  goals_minus_xg  shot_goals_against  xga  ga_minus_xga  own_goals_for  own_goals_against
+       Georgia           3 2.40            0.60                   1 1.58         -0.58              0                  0
+      Portugal           0 0.78           -0.78                   2 1.90          0.10              0                  1
+Czech Republic           2 1.22            0.78                   1 1.41         -0.41              0                  0
+       Austria           2 0.88            1.12                   1 2.49         -1.49              0                  0
+   Netherlands           1 1.18           -0.18                   1 0.72          0.28              0                  1
+
+      opponent          stage  goals  goals_against  p_win  p_draw  p_loss  xpts
+       Georgia    Group Stage      3              1   0.57    0.21    0.22  1.93
+      Portugal    Group Stage      0              3   0.08    0.22    0.69  0.48
+Czech Republic    Group Stage      2              1   0.30    0.28    0.42  1.19
+       Austria    Round of 16      2              1   0.08    0.16    0.76  0.40
+   Netherlands Quarter-finals      1              2   0.48    0.31    0.21  1.74
+Grup aşaması: gerçek puan=6  beklenen puan (xPts)=3.59
+
+Toplam (5 maç):
+goals                 8.00
+goals_against         8.00
+shot_goals            8.00
+shot_goals_against    6.00
+xg                    6.46
+xga                   8.10
+npxg                  6.46
+npxga                 8.10
+shots                72.00
+shots_against        70.00
+Toplam xG/şut: 0.090   rakip xG/şut: 0.116
+
+Kaydedildi: figures/xg_akis.png
+Kaydedildi: figures/xg_gol_karsilastirma.png
+
+======================================================================
+3. Şut haritası
+======================================================================
+
+== TÜRKİYE ==
+                              shots  goals    xg  xg_per_shot  share_of_shots
+zone                                                                         
+Altı pas                          6      3 1.508        0.251           0.083
+Ceza sahası (altı pas hariç)     34      3 3.676        0.108           0.472
+Ceza sahası dışı                 32      2 1.281        0.040           0.444
+Toplam                           72      8 6.465        0.090           1.000
+                shots  goals    xg  xg_per_shot
+shot_body_part                                 
+Ayak/diğer         62      6 5.339        0.086
+Kafa               10      2 1.126        0.113
+Engellenen şut: 22  İsabetli (gol+kurtarış): 22
+Sonuç dağılımı: {'Off T': 22, 'Blocked': 22, 'Saved': 13, 'Goal': 8, 'Wayward': 5, 'Post': 1, 'Saved to Post': 1}
+Şut tipi: {'Open Play': 70, 'Free Kick': 2}
+
+== RAKİPLER (Türkiye'ye karşı) ==
+                              shots  goals    xg  xg_per_shot  share_of_shots
+zone                                                                         
+Altı pas                          7      1 1.756        0.251           0.100
+Ceza sahası (altı pas hariç)     42      5 5.695        0.136           0.600
+Ceza sahası dışı                 21      0 0.645        0.031           0.300
+Toplam                           70      6 8.096        0.116           1.000
+                shots  goals    xg  xg_per_shot
+shot_body_part                                 
+Ayak/diğer         54      5 6.291        0.116
+Kafa               16      1 1.805        0.113
+Engellenen şut: 20  İsabetli (gol+kurtarış): 22
+Sonuç dağılımı: {'Off T': 21, 'Blocked': 20, 'Saved': 16, 'Goal': 6, 'Wayward': 6, 'Post': 1}
+Şut tipi: {'Open Play': 69, 'Free Kick': 1}
+
+Türkiye'nin en yüksek xG'li 5 şutu:
+opponent                    player  minute    xg shot_outcome
+ Georgia Muhammed Kerem Aktürkoğlu      96 0.472         Goal
+ Austria             Merih Demiral       0 0.458         Goal
+Portugal Muhammed Kerem Aktürkoğlu       5 0.450      Wayward
+ Georgia               Mert Müldür      45 0.392        Saved
+ Georgia               Orkun Kökçü      68 0.351      Wayward
+
+Türkiye'nin gol olan şutları:
+      opponent                    player  minute    xg
+       Georgia               Mert Müldür      24 0.049
+       Georgia                Arda Güler      64 0.019
+       Georgia Muhammed Kerem Aktürkoğlu      96 0.472
+Czech Republic          Hakan Çalhanoğlu      50 0.071
+Czech Republic                Cenk Tosun      93 0.086
+       Austria             Merih Demiral       0 0.458
+       Austria             Merih Demiral      58 0.155
+   Netherlands             Samet Akaydin      34 0.246
+
+Kaydedildi: figures/sut_haritasi.png
+
+======================================================================
+4. Pas ağları
+======================================================================
+
+== Grup · Türkiye 3–1 Gürcistan | pencere: 2. yarı 78:12 | 490 pas | 37 bağlantı (≥3) ==
+En çok pas: Çalhanoğlu 85 (%17), Kadıoğlu 62 (%13), Bardakcı 62 (%13)
+En güçlü bağlantılar: Çalhanoğlu–Ayhan 29, Çalhanoğlu–Akaydın 28, Bardakcı–Akaydın 28
+Ortalama konum (x) en ileri 2: Yılmaz 91.0, Yıldız 90.0
+
+== Grup · Türkiye 0–3 Portekiz | pencere: 2. yarı 45:00 | 139 pas | 17 bağlantı (≥3) ==
+En çok pas: Çalhanoğlu 25 (%18), Bardakcı 21 (%15), Ayhan 19 (%14)
+En güçlü bağlantılar: Ayhan–Akaydın 11, Bardakcı–Kadıoğlu 10, Bayındır–Akaydın 9
+Ortalama konum (x) en ileri 2: Akgün 79.8, Kökçü 73.7
+
+== Grup · Türkiye 2–1 Çekya | pencere: 2. yarı 45:00 | 272 pas | 33 bağlantı (≥3) ==
+En çok pas: Yüksek 42 (%15), Müldür 33 (%12), Özcan 31 (%11)
+En güçlü bağlantılar: Müldür–Özcan 16, Kadıoğlu–Yüksek 15, Kadıoğlu–Yıldız 14
+Ortalama konum (x) en ileri 2: Güler 78.4, Yılmaz 78.0
+
+== Son 16 · Türkiye 2–1 Avusturya | pencere: 2. yarı 57:28 | 230 pas | 31 bağlantı (≥3) ==
+En çok pas: Bardakcı 34 (%15), Kökçü 32 (%14), Demiral 26 (%11)
+En güçlü bağlantılar: Bardakcı–Demiral 19, Bardakcı–Kadıoğlu 15, Kadıoğlu–Kökçü 13
+Ortalama konum (x) en ileri 2: Müldür 72.7, Yıldız 69.8
+
+== Çeyrek final · Türkiye 1–2 Hollanda | pencere: 2. yarı 76:36 | 226 pas | 31 bağlantı (≥3) ==
+En çok pas: Çalhanoğlu 38 (%17), Güler 32 (%14), Akaydın 30 (%13)
+En güçlü bağlantılar: Bardakcı–Akaydın 13, Ayhan–Akaydın 13, Güler–Çalhanoğlu 13
+Ortalama konum (x) en ileri 2: Yılmaz 77.5, Müldür 66.0
+
+Kaydedildi: figures/pas_aglari.png
+
+======================================================================
+5. Oyuncu katkıları
+======================================================================
+Eşik: 180 dk -> 12 oyuncu nitelikli
+
+xG / 90: Kökçü 0.30, Demiral 0.27, Yıldız 0.15
+xA (beklenen asist) / 90: Güler 0.30, Kadıoğlu 0.16, Yılmaz 0.06
+Şut asisti (key pass) / 90: Güler 2.25, Kadıoğlu 2.20, Çalhanoğlu 0.96
+İleri taşıyan pas / 90: Müldür 2.70, Güler 2.49, Akaydın 2.26
+
+Eşik altında kalan ama ham katkısı dikkat çeken oyuncular:
+                           minutes  goals   xg  key_passes   xa  prog_passes
+player                                                                      
+İsmail Yüksek               161.58      0 0.05           3 0.12            2
+Muhammed Kerem Aktürkoğlu   130.63      1 1.25           3 0.11            3
+Mehmet Zeki Çelik           123.40      0 0.24           3 0.65            3
+
+İleri taşıyan pas hassasiyet analizi (ilk 3, per 90):
+  azalma ≥%25, başlangıç x ≥ 48: toplam 95 pas | Müldür 2.70, Güler 2.49, Akaydın 2.26
+  azalma ≥%25, başlangıç x ≥ 0: toplam 133 pas | Akaydın 3.76, Müldür 3.44, Ayhan 3.10
+  azalma ≥%20, başlangıç x ≥ 48: toplam 146 pas | Kökçü 4.14, Çalhanoğlu 3.35, Müldür 3.19
+  azalma ≥%30, başlangıç x ≥ 48: toplam 68 pas | Güler 2.25, Akaydın 1.75, Müldür 1.72
+
+Kaydedildi: outputs/oyuncu_katkilari.csv
+Kaydedildi: figures/oyuncu_katkilari.png
+
+======================================================================
+6. Savunma ve pres
+======================================================================
+      opponent  pressures  press_avg_x  press_att_third  counterpress  recoveries  rec_avg_x  rec_att_third  ppda  ppda_passes  ppda_actions  opp_ppda
+       Georgia         89        54.74             0.28            17          59      55.56           0.32 15.00          330            22     23.62
+      Portugal        141        63.70             0.29            22          53      50.71           0.21 14.23          427            30     13.18
+Czech Republic         88        62.43             0.28            29          44      57.56           0.34  7.05          155            22     13.13
+       Austria        172        45.61             0.12            35          52      43.74           0.13 20.50          328            16     15.74
+   Netherlands        139        45.52             0.16            21          67      50.97           0.30 15.95          319            20     11.17
+
+Turnuva toplamı: 629 pres, 275 top kazanımı
+Pres üçte bir dağılımı: {'Savunma': 0.394, 'Orta': 0.394, 'Hücum': 0.211}
+Kazanım üçte bir dağılımı: {'Savunma': 0.447, 'Orta': 0.291, 'Hücum': 0.262}
+Kazanım tipleri: {'Ball Recovery': 198, 'Tackle': 50, 'Interception': 27}
+Turnuva PPDA (toplam pas / toplam aksiyon): 14.17
+
+Kaydedildi: figures/savunma_pres_isi_haritasi.png
+Kaydedildi: figures/ppda_mac_mac.png

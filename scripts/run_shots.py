@@ -5,11 +5,14 @@ from src import plots
 from src.shots import body_part_summary, zone_summary
 from src.xg import all_team_shots
 
-pd.set_option("display.width", 200)
-pd.set_option("display.float_format", "{:.3f}".format)
 
 
 def main():
+    with pd.option_context("display.width", 250, "display.float_format", "{:.3f}".format):
+        _main()
+
+
+def _main():
     shots = all_team_shots()
     team, opp = shots[shots["is_team"]], shots[~shots["is_team"]]
 

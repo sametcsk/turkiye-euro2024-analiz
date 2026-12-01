@@ -31,3 +31,7 @@ FIG_DPI = 300
 
 # StatsBomb'da Türkçe karakter olmadan yazılmış soyadlarının görüntü düzeltmesi
 NAME_FIX = {"Yildiz": "Yıldız", "Akaydin": "Akaydın"}
+
+# StatsBomb lisansı (madde 1.4) yayımlanan analizlerde StatsBomb logosunu ister.
+# Logo Media Pack'ten indirilip bu yola konduğunda tüm grafiklere eklenir.
+LOGO_PATH = ROOT / "assets" / "statsbomb_logo.png"

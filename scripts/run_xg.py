@@ -5,11 +5,14 @@ from src import plots
 from src.data_loader import load_events, load_team_matches
 from src.xg import get_shots, match_summary, own_goals
 
-pd.set_option("display.width", 200)
-pd.set_option("display.float_format", "{:.2f}".format)
 
 
 def main():
+    with pd.option_context("display.width", 250, "display.float_format", "{:.2f}".format):
+        _main()
+
+
+def _main():
     matches = load_team_matches()
     summary = match_summary()
 

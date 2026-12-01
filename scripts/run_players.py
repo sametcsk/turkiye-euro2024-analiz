@@ -4,8 +4,6 @@ import pandas as pd
 from src import plots
 from src.players import MIN_MINUTES, tournament_player_stats
 
-pd.set_option("display.width", 250)
-pd.set_option("display.float_format", "{:.2f}".format)
 
 METRICS = [("xg_p90", "xG / 90"), ("xa_p90", "xA (beklenen asist) / 90"),
            ("key_passes_p90", "Şut asisti (key pass) / 90"),
@@ -13,6 +11,11 @@ METRICS = [("xg_p90", "xG / 90"), ("xa_p90", "xA (beklenen asist) / 90"),
 
 
 def main():
+    with pd.option_context("display.width", 250, "display.float_format", "{:.2f}".format):
+        _main()
+
+
+def _main():
     df = tournament_player_stats()
     q = df[df["qualified"]]
     print(f"Eşik: {MIN_MINUTES} dk -> {len(q)} oyuncu nitelikli\n")
@@ -32,8 +35,8 @@ def main():
         print(f"  azalma ≥%{int(red * 100)}, başlangıç x ≥ {sx}: toplam {d['prog_passes'].sum()} pas | "
               + ", ".join(f"{r.short} {r.prog_passes_p90:.2f}" for r in top.itertuples()))
 
-    df.round(3).to_csv("data/oyuncu_katkilari.csv")
-    print("\nKaydedildi: data/oyuncu_katkilari.csv")
+    df.round(3).to_csv("outputs/oyuncu_katkilari.csv")
+    print("\nKaydedildi: outputs/oyuncu_katkilari.csv")
     print("Kaydedildi:", plots.save(plots.player_bars(df, METRICS, MIN_MINUTES), "oyuncu_katkilari"))
 
 

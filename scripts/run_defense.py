@@ -4,11 +4,14 @@ import pandas as pd
 from src import plots
 from src.defense import all_actions, match_defense_summary, third_share
 
-pd.set_option("display.width", 250)
-pd.set_option("display.float_format", "{:.2f}".format)
 
 
 def main():
+    with pd.option_context("display.width", 250, "display.float_format", "{:.2f}".format):
+        _main()
+
+
+def _main():
     s = match_defense_summary()
     print(s.to_string(index=False))
     pr, rc = all_actions()

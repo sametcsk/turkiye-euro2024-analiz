@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from src.passing import short_name
-from src.config import FIG_DIR, FIG_DPI, OPP_COLOR, STAGE_TR, TEAM, TEAM_COLOR, TEAM_TR
+from src.config import FIG_DIR, FIG_DPI, LOGO_PATH, OPP_COLOR, STAGE_TR, TEAM, TEAM_COLOR, TEAM_TR
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -21,8 +21,23 @@ TEXT = "#191919"
 MUTED = "#666666"
 
 
+def _add_logo(fig):
+    """StatsBomb logosunu sağ üst köşeye ekler (dosya varsa)."""
+    if not LOGO_PATH.exists():
+        return
+    img = plt.imread(LOGO_PATH)
+    h, w = img.shape[:2]
+    width = 0.12
+    fw, fh = fig.get_size_inches()
+    height = width * (h / w) * (fw / fh)
+    ax = fig.add_axes((0.98 - width, 0.995 - height, width, height), zorder=10)
+    ax.imshow(img)
+    ax.axis("off")
+
+
 def save(fig, name: str):
     FIG_DIR.mkdir(parents=True, exist_ok=True)
+    _add_logo(fig)
     path = FIG_DIR / f"{name}.png"
     fig.savefig(path, dpi=FIG_DPI, bbox_inches="tight", facecolor="white")
     return path
