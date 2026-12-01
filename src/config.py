@@ -29,8 +29,18 @@ TEAM_COLOR = "#ec4647"
 OPP_COLOR = "#257de0"
 FIG_DPI = 300
 
-# StatsBomb'da Türkçe karakter olmadan yazılmış soyadlarının görüntü düzeltmesi
-NAME_FIX = {"Yildiz": "Yıldız", "Akaydin": "Akaydın"}
+# StatsBomb resmi tam adları kullanır; grafik ve tablolarda oyuncuların bilinen
+# isim-soyisim hali gösterilir. Türkçe karakter düzeltmeleri de burada.
+# Listede olmayan oyuncular StatsBomb'daki adıyla (zaten isim-soyisim) gösterilir.
+DISPLAY_NAME = {
+    "Fehmi Mert Günok": "Mert Günok",
+    "Ferdi Erenay Kadıoğlu": "Ferdi Kadıoğlu",
+    "Mehmet Zeki Çelik": "Zeki Çelik",
+    "Muhammed Kerem Aktürkoğlu": "Kerem Aktürkoğlu",
+    "Bertuğ Özgür Yıldırım": "Bertuğ Yıldırım",
+    "Kenan Yildiz": "Kenan Yıldız",
+    "Samet Akaydin": "Samet Akaydın",
+}
 
 # StatsBomb lisansı (madde 1.4) yayımlanan analizlerde StatsBomb logosunu ister.
 # Logo Media Pack'ten indirilip bu yola konduğunda tüm grafiklere eklenir.

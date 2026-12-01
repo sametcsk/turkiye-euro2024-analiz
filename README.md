@@ -18,8 +18,8 @@ Türkiye'nin EURO 2024'teki 5 maçının StatsBomb olay verisiyle incelenmesi: �
 
 1. **Sonuçlar şans kalitesinin üzerinde.** Türkiye 5 maçta 6.46 xG üretti, rakiplere 8.10 xG izin verdi. Grup aşamasında beklenen puan 3.59 iken gerçek puan 6 oldu. En büyük sapma Avusturya maçı: xG'ye göre 90 dakikada kazanma olasılığı %8 olan maç kazanıldı.
 2. **Şut kalitesi düşük.** Şutların %44'ü ceza sahası dışından ve bu şutlar şut başına ortalama 0.040 xG üretti. Türkiye'nin şut başına xG'si 0.090, rakiplerinki 0.116.
-3. **Oyun Çalhanoğlu ve sol koridor üzerinden kuruldu.** Çalhanoğlu oynadığı 4 maçın 3'ünde en çok pas atan oyuncu (takım paslarının %17–18'i). Kadıoğlu ise 3 maçta en güçlü pas bağlantılarının içinde.
-4. **Şans yaratmada Güler ve Kadıoğlu öne çıkıyor.** İkisi de 90 dakikada 2'den fazla şut asisti yapıyor; Güler'in hazırladığı pozisyonların kalitesi (xA) daha yüksek.
+3. **Oyun Hakan Çalhanoğlu ve sol koridor üzerinden kuruldu.** Hakan Çalhanoğlu oynadığı 4 maçın 3'ünde en çok pas atan oyuncu (takım paslarının %17–18'i). Ferdi Kadıoğlu ise 3 maçta en güçlü pas bağlantılarının içinde.
+4. **Şans yaratmada Arda Güler ve Ferdi Kadıoğlu öne çıkıyor.** İkisi de 90 dakikada 2'den fazla şut pası veriyor; Arda Güler'in hazırladığı pozisyonların kalitesi (xA) daha yüksek.
 5. **Türkiye yüksek pres yapan bir takım değildi.** Pres aksiyonlarının %21'i, top kazanımlarının %26'sı hücum üçte birinde. Turnuva PPDA'sı 14.17. Pres yoğunluğu maça göre çok değişti.
 
 > Tüm sayılar koddan üretilmiştir. Tam çıktı: [`outputs/sonuclar.txt`](outputs/sonuclar.txt).
@@ -34,7 +34,7 @@ Bir kulüp analistinin bir turnuva performansını değerlendirirken sorduğu be
 1. Sonuçlar, üretilen ve izin verilen şans kalitesiyle uyumlu mu, yoksa şans veya bitiricilik etkisi var mı?
 2. Türkiye şutlarını nereden ve hangi kalitede çekti?
 3. Her maçta oyunu kim kurdu, hangi oyuncu bağlantıları öne çıktı?
-4. xG, şut asisti ve ileri taşıyan paslarda öne çıkan oyuncular kim?
+4. xG, şut pası ve ileri taşıyan paslarda öne çıkan oyuncular kim?
 5. Top kazanımları ve pres sahanın hangi bölgelerinde yoğunlaştı?
 
 ## Veri
@@ -54,7 +54,7 @@ Bir kulüp analistinin bir turnuva performansını değerlendirirken sorduğu be
 | **Pas ağı** | Maç başından Türkiye'nin **ilk oyuncu değişikliğine** kadar, **akan oyundaki başarılı paslar** (korner, serbest vuruş, taç, kale vuruşu, başlama vuruşu hariç). Düğüm = oyuncunun pas verdiği ve aldığı noktaların ortalaması; büyüklük = attığı pas. Çizgi = iki oyuncu arasında **en az 3 pas** (iki yön toplamı). |
 | **Oynanan süre** | İlk 11, değişiklikler ve kırmızı kartlardan, devre uzatmaları dahil gerçek maç saatiyle. Kontrol: her maçta toplam oyuncu-dakikası = 11 × maç süresi. |
 | **Per 90 ve eşik** | Metrik / dakika × 90. Az süreli oyuncuların uç değerlerini önlemek için **en az 180 dakika** (iki tam maç) oynayan 12 oyuncu sıralanır. |
-| **Şut asisti (key pass) / xA** | Bir sonraki aksiyonu şut olan pas (StatsBomb `pass_shot_assist` / `pass_goal_assist`). xA = bu pasların yol açtığı şutların xG toplamı. |
+| **Şut pası / asist / xA** | Şut pası: sonrasında doğrudan şut çekilen pas (İngilizce literatürde *key pass*; StatsBomb `pass_shot_assist`). Şut gol olursa bu pas asisttir (`pass_goal_assist`). xA (beklenen asist): şut paslarından doğan şutların xG toplamı. |
 | **İleri taşıyan pas** | Başarılı akan oyun pası; topu rakip kale merkezine (120, 40) olan uzaklığa göre **en az %25** yaklaştırır ve **x ≥ 48**'den başlar. %25 kuralı sahanın her bölgesine göre ölçeklenir; x ≥ 48 koşulu kendi sahamızdaki baskısız uzun pasların listeyi şişirmesini önler. Tanım katı olduğundan mutlak değerler FBref gibi kaynaklardan düşüktür. |
 | **Top kazanımı** | Başarılı Ball Recovery + sonucu "Won"/"Success In Play" olan Interception ve Tackle. "Success Out" (top oyun dışına çıkar) hariçtir. |
 | **Pres** | StatsBomb "Pressure" olayları: topa sahip rakibe yakın mesafeden baskı. |
@@ -110,18 +110,18 @@ Tablodaki gol sayıları yalnızca şuttan gelen golleri içerir.
 
 | Maç | Pencere | Pas | En çok pas | En güçlü bağlantı |
 |---|---|---|---|---|
-| Gürcistan | 79' | 490 | Çalhanoğlu 85 | Çalhanoğlu–Ayhan 29 |
-| Portekiz | devre arası | 139 | Çalhanoğlu 25 | Ayhan–Akaydın 11 |
-| Çekya | devre arası | 272 | Yüksek 42 | Müldür–Özcan 16 |
-| Avusturya | 58' | 230 | Bardakcı 34 | Bardakcı–Demiral 19 |
-| Hollanda | 77' | 226 | Çalhanoğlu 38 | Bardakcı–Akaydın, Ayhan–Akaydın, Güler–Çalhanoğlu 13 |
+| Gürcistan | 79' | 490 | Hakan Çalhanoğlu 85 | Hakan Çalhanoğlu–Kaan Ayhan 29 |
+| Portekiz | devre arası | 139 | Hakan Çalhanoğlu 25 | Kaan Ayhan–Samet Akaydın 11 |
+| Çekya | devre arası | 272 | İsmail Yüksek 42 | Mert Müldür–Salih Özcan 16 |
+| Avusturya | 58' | 230 | Abdülkerim Bardakcı 34 | Abdülkerim Bardakcı–Merih Demiral 19 |
+| Hollanda | 77' | 226 | Hakan Çalhanoğlu 38 | Abdülkerim Bardakcı–Samet Akaydın, Kaan Ayhan–Samet Akaydın, Arda Güler–Hakan Çalhanoğlu 13 |
 
 "Pencere" ilk oyuncu değişikliğinin zamanı, "Pas" o pencere içindeki başarılı akan oyun pası sayısı.
 
-- **Çalhanoğlu:** Oyunun merkezi. Avusturya maçında ilk 11'de değildi; o maçta oyun stoperler ve Kökçü üzerinden kuruldu.
-- **Portekiz:** Hücum hattı kopuk. Kökçü ilk yarıda 4 pas attı ve hiçbir oyuncuyla 3 pas eşiğine ulaşmadı.
+- **Hakan Çalhanoğlu:** Oyunun merkezi. Avusturya maçında ilk 11'de değildi; o maçta oyun stoperler ve Orkun Kökçü üzerinden kuruldu.
+- **Portekiz:** Hücum hattı kopuk. Orkun Kökçü ilk yarıda 4 pas attı ve hiçbir oyuncuyla 3 pas eşiğine ulaşmadı.
 - **Avusturya:** Takım belirgin şekilde geride konumlandı. En ileri iki oyuncunun ortalama x konumu 72.7 ve 69.8; Gürcistan maçında bu değerler 91.0 ve 90.0.
-- **Çekya:** Ağın büyük kısmı 11'e 10 oynandı (Barák 20'de atıldı).
+- **Çekya:** Ağın büyük kısmı 11'e 10 oynandı (Antonín Barák 20'de atıldı).
 
 Pencereler 45–79 dakika arasında değiştiği için maçlar arasında ham pas sayıları değil, ağın yapısı karşılaştırılmalıdır.
 
@@ -131,26 +131,26 @@ Pencereler 45–79 dakika arasında değiştiği için maçlar arasında ham pas
 
 | Metrik | 1. | 2. | 3. |
 |---|---|---|---|
-| xG / 90 | Kökçü 0.30 | Demiral 0.27 | Yıldız 0.15 |
-| xA / 90 | Güler 0.30 | Kadıoğlu 0.16 | Yılmaz 0.06 |
-| Şut asisti / 90 | Güler 2.25 | Kadıoğlu 2.20 | Çalhanoğlu 0.96 |
-| İleri taşıyan pas / 90 | Müldür 2.70 | Güler 2.49 | Akaydın 2.26 |
+| xG / 90 | Orkun Kökçü 0.30 | Merih Demiral 0.27 | Kenan Yıldız 0.15 |
+| xA / 90 | Arda Güler 0.30 | Ferdi Kadıoğlu 0.16 | Barış Alper Yılmaz 0.06 |
+| Şut pası / 90 | Arda Güler 2.25 | Ferdi Kadıoğlu 2.20 | Hakan Çalhanoğlu 0.96 |
+| İleri taşıyan pas / 90 | Mert Müldür 2.70 | Arda Güler 2.49 | Samet Akaydın 2.26 |
 
-- **Güler ve Kadıoğlu:** Şans yaratmada açık ara önde.
-- **Kadıoğlu:** Hazırlayıcı bir profil. 490 dakikada 2 şut çekti.
-- **Golcü profili yok:** Belirgin bir golcü öne çıkmıyor. Demiral'in 0.72 xG'si 3 şuttan geliyor ve 2 golü de altı pastan.
-- **Eşik dışında kalan:** Aktürkoğlu 180 dakika eşiğinin altında kaldı, ama 131 dakikada 1.25 xG üretti. Bu, takımdaki en yüksek bireysel xG toplamı.
+- **Arda Güler ve Ferdi Kadıoğlu:** Şans yaratmada açık ara önde.
+- **Ferdi Kadıoğlu:** Hazırlayıcı bir profil. 490 dakikada 2 şut çekti.
+- **Golcü profili yok:** Belirgin bir golcü öne çıkmıyor. Merih Demiral'in 0.72 xG'si 3 şuttan geliyor ve 2 golü de altı pastan.
+- **Eşik dışında kalan:** Kerem Aktürkoğlu 180 dakika eşiğinin altında kaldı, ama 131 dakikada 1.25 xG üretti. Bu, takımdaki en yüksek bireysel xG toplamı.
 
 **Hassasiyet analizi:** İleri taşıyan pas sıralaması tanıma duyarlı.
 
 | Tanım | İlk 3 (/90) |
 |---|---|
-| ≥%25 yaklaşma, x ≥ 48 (seçilen) | Müldür 2.70, Güler 2.49, Akaydın 2.26 |
-| ≥%25 yaklaşma, x sınırı yok | Akaydın 3.76, Müldür 3.44, Ayhan 3.10 |
-| ≥%20 yaklaşma, x ≥ 48 | Kökçü 4.14, Çalhanoğlu 3.35, Müldür 3.19 |
-| ≥%30 yaklaşma, x ≥ 48 | Güler 2.25, Akaydın 1.75, Müldür 1.72 |
+| ≥%25 yaklaşma, x ≥ 48 (seçilen) | Mert Müldür 2.70, Arda Güler 2.49, Samet Akaydın 2.26 |
+| ≥%25 yaklaşma, x sınırı yok | Samet Akaydın 3.76, Mert Müldür 3.44, Kaan Ayhan 3.10 |
+| ≥%20 yaklaşma, x ≥ 48 | Orkun Kökçü 4.14, Hakan Çalhanoğlu 3.35, Mert Müldür 3.19 |
+| ≥%30 yaklaşma, x ≥ 48 | Arda Güler 2.25, Samet Akaydın 1.75, Mert Müldür 1.72 |
 
-Dört varyasyonun hepsinde ilk 3'te kalan tek oyuncu **Müldür**. Bu yüzden "en iyi ileri pasçı" yerine "Müldür tüm tanımlarda üst sıralarda" demek daha doğru.
+Dört varyasyonun hepsinde ilk 3'te kalan tek oyuncu **Mert Müldür**. Bu yüzden "en iyi ileri pasçı" yerine "Mert Müldür tüm tanımlarda üst sıralarda" demek daha doğru.
 
 ### 5. Savunma ve pres
 

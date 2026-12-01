@@ -13,7 +13,7 @@ Yöntem:
 """
 import pandas as pd
 
-from src.config import NAME_FIX, TEAM
+from src.config import DISPLAY_NAME, TEAM
 from src.data_loader import load_events
 
 SET_PIECE_TYPES = {"Corner", "Free Kick", "Throw-in", "Goal Kick", "Kick Off"}
@@ -43,9 +43,9 @@ def jersey_numbers(events: pd.DataFrame, team: str = TEAM) -> dict:
     return {pl["player"]["name"]: pl["jersey_number"] for pl in xi.iloc[0]["tactics"]["lineup"]}
 
 
-def short_name(full: str) -> str:
-    last = full.split()[-1]
-    return NAME_FIX.get(last, last)
+def display_name(full: str) -> str:
+    """Oyuncunun grafik/tablolarda gösterilecek isim-soyisim hali."""
+    return DISPLAY_NAME.get(full, full)
 
 
 def build_network(events: pd.DataFrame, team: str = TEAM):
@@ -59,7 +59,7 @@ def build_network(events: pd.DataFrame, team: str = TEAM):
     nodes["passes"] = nodes["passes"].astype(int)
     jn = jersey_numbers(events, team)
     nodes["jersey"] = nodes.index.map(jn)
-    nodes["short"] = nodes.index.map(short_name)
+    nodes["display"] = nodes.index.map(display_name)
     nodes = nodes.sort_values("passes", ascending=False)
 
     pair = p.apply(lambda r: tuple(sorted((r["player"], r["pass_recipient"]))), axis=1)

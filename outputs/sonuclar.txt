@@ -113,29 +113,29 @@ Kaydedildi: figures/sut_haritasi.png
 ======================================================================
 
 == Grup · Türkiye 3–1 Gürcistan | pencere: 2. yarı 78:12 | 490 pas | 37 bağlantı (≥3) ==
-En çok pas: Çalhanoğlu 85 (%17), Kadıoğlu 62 (%13), Bardakcı 62 (%13)
-En güçlü bağlantılar: Çalhanoğlu–Ayhan 29, Çalhanoğlu–Akaydın 28, Bardakcı–Akaydın 28
-Ortalama konum (x) en ileri 2: Yılmaz 91.0, Yıldız 90.0
+En çok pas: Hakan Çalhanoğlu 85 (%17), Ferdi Kadıoğlu 62 (%13), Abdülkerim Bardakcı 62 (%13)
+En güçlü bağlantılar: Hakan Çalhanoğlu–Kaan Ayhan 29, Hakan Çalhanoğlu–Samet Akaydın 28, Abdülkerim Bardakcı–Samet Akaydın 28
+Ortalama konum (x) en ileri 2: Barış Alper Yılmaz 91.0, Kenan Yıldız 90.0
 
 == Grup · Türkiye 0–3 Portekiz | pencere: 2. yarı 45:00 | 139 pas | 17 bağlantı (≥3) ==
-En çok pas: Çalhanoğlu 25 (%18), Bardakcı 21 (%15), Ayhan 19 (%14)
-En güçlü bağlantılar: Ayhan–Akaydın 11, Bardakcı–Kadıoğlu 10, Bayındır–Akaydın 9
-Ortalama konum (x) en ileri 2: Akgün 79.8, Kökçü 73.7
+En çok pas: Hakan Çalhanoğlu 25 (%18), Abdülkerim Bardakcı 21 (%15), Kaan Ayhan 19 (%14)
+En güçlü bağlantılar: Kaan Ayhan–Samet Akaydın 11, Abdülkerim Bardakcı–Ferdi Kadıoğlu 10, Altay Bayındır–Samet Akaydın 9
+Ortalama konum (x) en ileri 2: Yunus Akgün 79.8, Orkun Kökçü 73.7
 
 == Grup · Türkiye 2–1 Çekya | pencere: 2. yarı 45:00 | 272 pas | 33 bağlantı (≥3) ==
-En çok pas: Yüksek 42 (%15), Müldür 33 (%12), Özcan 31 (%11)
-En güçlü bağlantılar: Müldür–Özcan 16, Kadıoğlu–Yüksek 15, Kadıoğlu–Yıldız 14
-Ortalama konum (x) en ileri 2: Güler 78.4, Yılmaz 78.0
+En çok pas: İsmail Yüksek 42 (%15), Mert Müldür 33 (%12), Salih Özcan 31 (%11)
+En güçlü bağlantılar: Mert Müldür–Salih Özcan 16, Ferdi Kadıoğlu–İsmail Yüksek 15, Ferdi Kadıoğlu–Kenan Yıldız 14
+Ortalama konum (x) en ileri 2: Arda Güler 78.4, Barış Alper Yılmaz 78.0
 
 == Son 16 · Türkiye 2–1 Avusturya | pencere: 2. yarı 57:28 | 230 pas | 31 bağlantı (≥3) ==
-En çok pas: Bardakcı 34 (%15), Kökçü 32 (%14), Demiral 26 (%11)
-En güçlü bağlantılar: Bardakcı–Demiral 19, Bardakcı–Kadıoğlu 15, Kadıoğlu–Kökçü 13
-Ortalama konum (x) en ileri 2: Müldür 72.7, Yıldız 69.8
+En çok pas: Abdülkerim Bardakcı 34 (%15), Orkun Kökçü 32 (%14), Merih Demiral 26 (%11)
+En güçlü bağlantılar: Abdülkerim Bardakcı–Merih Demiral 19, Abdülkerim Bardakcı–Ferdi Kadıoğlu 15, Ferdi Kadıoğlu–Orkun Kökçü 13
+Ortalama konum (x) en ileri 2: Mert Müldür 72.7, Kenan Yıldız 69.8
 
 == Çeyrek final · Türkiye 1–2 Hollanda | pencere: 2. yarı 76:36 | 226 pas | 31 bağlantı (≥3) ==
-En çok pas: Çalhanoğlu 38 (%17), Güler 32 (%14), Akaydın 30 (%13)
-En güçlü bağlantılar: Bardakcı–Akaydın 13, Ayhan–Akaydın 13, Güler–Çalhanoğlu 13
-Ortalama konum (x) en ileri 2: Yılmaz 77.5, Müldür 66.0
+En çok pas: Hakan Çalhanoğlu 38 (%17), Arda Güler 32 (%14), Samet Akaydın 30 (%13)
+En güçlü bağlantılar: Abdülkerim Bardakcı–Samet Akaydın 13, Kaan Ayhan–Samet Akaydın 13, Arda Güler–Hakan Çalhanoğlu 13
+Ortalama konum (x) en ileri 2: Barış Alper Yılmaz 77.5, Mert Müldür 66.0
 
 Kaydedildi: figures/pas_aglari.png
 
@@ -144,10 +144,10 @@ Kaydedildi: figures/pas_aglari.png
 ======================================================================
 Eşik: 180 dk -> 12 oyuncu nitelikli
 
-xG / 90: Kökçü 0.30, Demiral 0.27, Yıldız 0.15
-xA (beklenen asist) / 90: Güler 0.30, Kadıoğlu 0.16, Yılmaz 0.06
-Şut asisti (key pass) / 90: Güler 2.25, Kadıoğlu 2.20, Çalhanoğlu 0.96
-İleri taşıyan pas / 90: Müldür 2.70, Güler 2.49, Akaydın 2.26
+xG / 90: Orkun Kökçü 0.30, Merih Demiral 0.27, Kenan Yıldız 0.15
+xA (beklenen asist) / 90: Arda Güler 0.30, Ferdi Kadıoğlu 0.16, Barış Alper Yılmaz 0.06
+Şut pası / 90: Arda Güler 2.25, Ferdi Kadıoğlu 2.20, Hakan Çalhanoğlu 0.96
+İleri taşıyan pas / 90: Mert Müldür 2.70, Arda Güler 2.49, Samet Akaydın 2.26
 
 Eşik altında kalan ama ham katkısı dikkat çeken oyuncular:
                            minutes  goals   xg  key_passes   xa  prog_passes
@@ -157,10 +157,10 @@ Muhammed Kerem Aktürkoğlu   130.63      1 1.25           3 0.11            3
 Mehmet Zeki Çelik           123.40      0 0.24           3 0.65            3
 
 İleri taşıyan pas hassasiyet analizi (ilk 3, per 90):
-  azalma ≥%25, başlangıç x ≥ 48: toplam 95 pas | Müldür 2.70, Güler 2.49, Akaydın 2.26
-  azalma ≥%25, başlangıç x ≥ 0: toplam 133 pas | Akaydın 3.76, Müldür 3.44, Ayhan 3.10
-  azalma ≥%20, başlangıç x ≥ 48: toplam 146 pas | Kökçü 4.14, Çalhanoğlu 3.35, Müldür 3.19
-  azalma ≥%30, başlangıç x ≥ 48: toplam 68 pas | Güler 2.25, Akaydın 1.75, Müldür 1.72
+  azalma ≥%25, başlangıç x ≥ 48: toplam 95 pas | Mert Müldür 2.70, Arda Güler 2.49, Samet Akaydın 2.26
+  azalma ≥%25, başlangıç x ≥ 0: toplam 133 pas | Samet Akaydın 3.76, Mert Müldür 3.44, Kaan Ayhan 3.10
+  azalma ≥%20, başlangıç x ≥ 48: toplam 146 pas | Orkun Kökçü 4.14, Hakan Çalhanoğlu 3.35, Mert Müldür 3.19
+  azalma ≥%30, başlangıç x ≥ 48: toplam 68 pas | Arda Güler 2.25, Samet Akaydın 1.75, Mert Müldür 1.72
 
 Kaydedildi: outputs/oyuncu_katkilari.csv
 Kaydedildi: figures/oyuncu_katkilari.png

@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from src.passing import short_name
+from src.passing import display_name
 from src.config import FIG_DIR, FIG_DPI, LOGO_PATH, OPP_COLOR, STAGE_TR, TEAM, TEAM_COLOR, TEAM_TR
 
 plt.rcParams.update({
@@ -207,28 +207,30 @@ def pass_network_panel(nodes, edges, window, title, ax, pitch):
     for _, n in nodes.iterrows():
         pitch.annotate(str(n["jersey"]), (n["x"], n["y"]), ax=ax, ha="center",
                        va="center", fontsize=7, fontweight="bold", color=TEXT, zorder=5)
-        radius = NODE_SIZE(n["passes"]) ** 0.5 / 2  # nokta yarıçapı (pt)
-        txt = ax.annotate(n["short"], (n["x"], n["y"]), xytext=(0, -radius - 2),
-                          textcoords="offset points", ha="center", va="top",
-                          fontsize=6.5, color=TEXT, zorder=4)
-        txt.set_path_effects([pe.withStroke(linewidth=2.5, foreground="white")])
+
     w = window
     ax.set_title(title, loc="left", fontsize=10, color=TEXT, fontweight="bold")
     ax.text(0, -0.02, f"İlk değişikliğe kadar ({_clock_label(w['period'], w['minute'], w['second'])}, "
-            f"{short_name(w['sub_off'])} → {short_name(w['sub_on'])}) · {w['total_passes']} başarılı akan oyun pası",
+            f"{display_name(w['sub_off'])} → {display_name(w['sub_on'])}) · {w['total_passes']} başarılı akan oyun pası",
             transform=ax.transAxes, fontsize=7.5, color=MUTED, va="top")
+    # Numara anahtarı: dairelerde yalnızca forma numarası var, isimler burada
+    roster = sorted(zip(nodes["jersey"], nodes["display"]))
+    items = [f"{j} {name}" for j, name in roster]
+    half = (len(items) + 1) // 2
+    ax.text(0, -0.075, " · ".join(items[:half]) + "\n" + " · ".join(items[half:]),
+            transform=ax.transAxes, fontsize=7.5, color=TEXT, va="top", linespacing=1.5)
 
 
 def pass_network_grid(panels, min_pair):
     """panels: [(nodes, edges, window, title, note)] — 5 maç + 1 açıklama paneli."""
     from mplsoccer import Pitch
     pitch = Pitch(pitch_type="statsbomb", line_color="#bbbbbb", linewidth=1)
-    fig, axes = pitch.draw(nrows=3, ncols=2, figsize=(13, 14))
+    fig, axes = pitch.draw(nrows=3, ncols=2, figsize=(13, 15.5))
     axes = axes.flatten()
     for ax, (nodes, edges, window, title, note) in zip(axes, panels):
         pass_network_panel(nodes, edges, window, title, ax, pitch)
         if note:
-            ax.text(0, -0.08, note, transform=ax.transAxes, fontsize=7.5,
+            ax.text(0, -0.2, note, transform=ax.transAxes, fontsize=7.5,
                     color=TEXT, va="top", style="italic")
     info = axes[-1]
     info.clear()
@@ -237,7 +239,8 @@ def pass_network_grid(panels, min_pair):
     info.text(0, 0.82,
               "• Türkiye soldan sağa hücum ediyor.\n"
               "• Daire = oyuncu; konum = pas verdiği ve aldığı\n"
-              "  noktaların ortalaması; sayı = forma numarası.\n"
+              "  noktaların ortalaması; sayı = forma numarası\n"
+              "  (isimler her sahanın altında).\n"
               "• Daire büyüklüğü = oyuncunun attığı başarılı pas.\n"
               f"• Çizgi = iki oyuncu arasında en az {min_pair} pas\n"
               "  (iki yön toplamı); kalınlık pas sayısıyla artar.\n"
@@ -259,7 +262,7 @@ def player_bars(df: pd.DataFrame, metrics: list[tuple[str, str]], min_minutes: i
     fig, axes = plt.subplots(2, 2, figsize=(12, 10))
     for ax, (col, label) in zip(axes.flatten(), metrics):
         d = q.sort_values(col)
-        ax.barh(d["short"], d[col], color=TEAM_COLOR, height=0.7)
+        ax.barh(d["display"], d[col], color=TEAM_COLOR, height=0.7)
         for i, v in enumerate(d[col]):
             ax.text(v + d[col].max() * 0.01, i, f"{v:.2f}", va="center", fontsize=8, color=TEXT)
         ax.set_title(label, loc="left", fontsize=11, color=TEXT)
@@ -269,7 +272,7 @@ def player_bars(df: pd.DataFrame, metrics: list[tuple[str, str]], min_minutes: i
         ax.set_axisbelow(True)
     fig.suptitle(f"Oyuncu katkıları (90 dakika başına, en az {min_minutes} dakika oynayan "
                  f"{len(q)} oyuncu)", x=0.02, ha="left", fontsize=14, fontweight="bold", color=TEXT)
-    fig.text(0.02, 0.005, "xA: şut asistlerinden doğan şutların xG toplamı · İleri taşıyan pas: başarılı akan oyun "
+    fig.text(0.02, 0.005, "Şut pası: sonrasında şut çekilen pas · xA: şut paslarından doğan şutların xG toplamı · İleri taşıyan pas: başarılı akan oyun "
              "pası, rakip kaleye uzaklığı ≥%25 azaltır, x ≥ 48'den başlar · Veri: StatsBomb Open Data",
              fontsize=8, color=MUTED)
     fig.tight_layout(rect=(0, 0.02, 1, 0.96))

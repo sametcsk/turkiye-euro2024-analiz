@@ -6,7 +6,7 @@ from src.players import MIN_MINUTES, tournament_player_stats
 
 
 METRICS = [("xg_p90", "xG / 90"), ("xa_p90", "xA (beklenen asist) / 90"),
-           ("key_passes_p90", "Şut asisti (key pass) / 90"),
+           ("key_passes_p90", "Şut pası / 90"),
            ("prog_passes_p90", "İleri taşıyan pas / 90")]
 
 
@@ -21,7 +21,7 @@ def _main():
     print(f"Eşik: {MIN_MINUTES} dk -> {len(q)} oyuncu nitelikli\n")
     for col, label in METRICS:
         top = q.nlargest(3, col)
-        print(f"{label}: " + ", ".join(f"{r.short} {getattr(r, col):.2f}" for r in top.itertuples()))
+        print(f"{label}: " + ", ".join(f"{r.display} {getattr(r, col):.2f}" for r in top.itertuples()))
 
     print("\nEşik altında kalan ama ham katkısı dikkat çeken oyuncular:")
     low = df[~df["qualified"]]
@@ -33,7 +33,7 @@ def _main():
         d = tournament_player_stats(prog_kwargs={"min_reduction": red, "min_start_x": sx})
         top = d[d["qualified"]].nlargest(3, "prog_passes_p90")
         print(f"  azalma ≥%{int(red * 100)}, başlangıç x ≥ {sx}: toplam {d['prog_passes'].sum()} pas | "
-              + ", ".join(f"{r.short} {r.prog_passes_p90:.2f}" for r in top.itertuples()))
+              + ", ".join(f"{r.display} {r.prog_passes_p90:.2f}" for r in top.itertuples()))
 
     df.round(3).to_csv("outputs/oyuncu_katkilari.csv")
     print("\nKaydedildi: outputs/oyuncu_katkilari.csv")

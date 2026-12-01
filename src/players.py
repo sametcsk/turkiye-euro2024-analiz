@@ -3,9 +3,10 @@
 Tanımlar:
   - Oynanan süre: ilk 11 / oyuncu değişikliği / kırmızı kart (veya ikinci sarı)
     anlarından, devre uzatmaları dahil gerçek maç saatiyle hesaplanır.
-  - Şut asisti (key pass): bir sonraki aksiyonu şut olan pas. StatsBomb'da
-    pass_shot_assist (gol olmayan şut) veya pass_goal_assist (gol) işaretli.
-  - xA (beklenen asist): şut asistlerinden doğan şutların xG toplamı.
+  - Şut pası (key pass): sonrasında doğrudan şut çekilen pas. Şut gol olursa
+    bu pas asisttir. StatsBomb'da pass_shot_assist (gol olmayan şut) veya
+    pass_goal_assist (gol, yani asist) olarak işaretlidir.
+  - xA (beklenen asist): şut paslarından doğan şutların xG toplamı.
   - İleri taşıyan pas (progressive pass): başarılı, akan oyun pası;
       (1) topu rakip kale merkezine (120, 40) olan uzaklığa göre en az %25
           yaklaştırır,
@@ -17,7 +18,7 @@ import pandas as pd
 
 from src.config import TEAM
 from src.data_loader import load_events, load_team_matches
-from src.passing import SET_PIECE_TYPES, short_name
+from src.passing import SET_PIECE_TYPES, display_name
 
 MIN_MINUTES = 180
 PERIOD_START = {1: 0, 2: 45, 3: 90, 4: 105}
@@ -108,6 +109,6 @@ def tournament_player_stats(team: str = TEAM, prog_kwargs: dict | None = None) -
     df[count_cols] = df[count_cols].astype(int)
     for c in ["xg", "key_passes", "xa", "prog_passes", "shots"]:
         df[f"{c}_p90"] = df[c] / df["minutes"] * 90
-    df["short"] = df.index.map(short_name)
+    df["display"] = df.index.map(display_name)
     df["qualified"] = df["minutes"] >= MIN_MINUTES
     return df.sort_values("minutes", ascending=False)
